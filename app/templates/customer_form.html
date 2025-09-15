@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'Edit' if customer else 'New' }} Customer</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>{{ 'Edit' if customer else 'New' }} Customer</h1>
+    <nav>
+      <a href="/customers">Back to Customers</a>
+    </nav>
+  </header>
+  <main>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Name <input type="text" name="name" value="{{ customer.name if customer else '' }}" required></label>
+      <label>Email <input type="email" name="email" value="{{ customer.email if customer else '' }}"></label>
+      <label>Phone <input type="text" name="phone" value="{{ customer.phone if customer else '' }}"></label>
+      <label>Group
+        <select name="group_id">
+          <option value="">-- None --</option>
+          {% for g in groups %}
+            <option value="{{ g.id }}" {{ 'selected' if customer and customer.group_id==g.id else '' }}>{{ g.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="submit">Save</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer {{ customer.name }}</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Customer: {{ customer.name }}</h1>
+    <nav>
+      <a href="/customers">Back to Customers</a>
+    </nav>
+  </header>
+  <main>
+    <section class="cards">
+      <div class="card">Email: {{ customer.email or '-' }}</div>
+      <div class="card">Phone: {{ customer.phone or '-' }}</div>
+      <div class="card">Group: {{ customer.group.name if customer.group else '-' }}</div>
+      <div class="card">Current Credit: ${{ '%.2f' % credits }}</div>
+    </section>
+
+    <section class="grid">
+      <div>
+        <h2>Credit Ledger</h2>
+        <form method="post" action="/customers/{{ customer.id }}/credit">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="number" step="0.01" name="amount" placeholder="Amount (+/-)" required>
+          <input type="text" name="note" placeholder="Note">
+          <button type="submit">Apply</button>
+        </form>
+        <table>
+          <thead><tr><th>Date</th><th>Amount</th><th>Note</th></tr></thead>
+          <tbody>
+          {% for l in ledgers %}
+            <tr><td>{{ l.created_at.strftime('%Y-%m-%d %H:%M') }}</td><td>${{ '%.2f' % l.amount }}</td><td>{{ l.note or '' }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Pricing Rules</h2>
+        <form method="post" action="/pricing-rules/new">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="customer_id" value="{{ customer.id }}">
+          <label>Type
+            <select name="rule_type">
+              <option value="percent">Percent discount</option>
+              <option value="amount">Dollar discount</option>
+            </select>
+          </label>
+          <label>Value <input type="number" step="0.01" name="value" required></label>
+          <label>Priority <input type="number" name="priority" value="100"></label>
+          <button type="submit">Add Rule</button>
+        </form>
+        <ul>
+          {% for r in rules %}
+            <li>#{{ r.id }} {{ r.rule_type }}={{ r.value }} priority={{ r.priority }} {% if r.group %}(group {{ r.group.name }}){% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sales</h2>
+      <table>
+        <thead><tr><th>Date</th><th>Employee</th><th>Total</th><th>Profit</th></tr></thead>
+        <tbody>
+        {% for s in sales %}
+          <tr><td>{{ s.created_at.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ s.employee.name if s.employee else '-' }}</td><td>${{ '%.2f' % s.total_amount }}</td><td>${{ '%.2f' % s.total_profit }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

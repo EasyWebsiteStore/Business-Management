@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Products</h1>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/products">Products</a>
+      <a href="/customers">Customers</a>
+      <a href="/sales">Sales</a>
+      <a href="/employees">Employees</a>
+      <a href="/reports/credits">Credit Reports</a>
+      <a href="/analytics">Analytics</a>
+    </nav>
+  </header>
+  <main>
+    <a class="btn" href="/products/new">New Product</a>
+    <table>
+      <thead>
+        <tr><th>Category</th><th>Name</th><th>Cost</th><th>Price</th><th></th></tr>
+      </thead>
+      <tbody>
+      {% for p in items %}
+        <tr>
+          <td>{{ p.category }}</td>
+          <td>{{ p.name }}</td>
+          <td>${{ '%.2f' % p.cost_price }}</td>
+          <td>${{ '%.2f' % p.sale_price }}</td>
+          <td>
+            <a href="/products/{{ p.id }}/edit">Edit</a>
+            <form method="post" action="/products/{{ p.id }}/delete" style="display:inline" onsubmit="return confirm('Delete?')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Business Manager</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <meta name="color-scheme" content="light dark">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+</head>
+<body>
+  <header>
+    <h1>Home Business Manager</h1>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/products">Products</a>
+      <a href="/customers">Customers</a>
+      <a href="/sales">Sales</a>
+      <a href="/employees">Employees</a>
+      <a href="/reports/credits">Credit Reports</a>
+      <a href="/analytics">Analytics</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>Overview</h2>
+      <div class="cards">
+        <div class="card">Revenue: ${{ '%.2f' % total_revenue }}</div>
+        <div class="card">Profit: ${{ '%.2f' % total_profit }}</div>
+        <div class="card">Products: {{ product_count }}</div>
+        <div class="card">Customers: {{ customer_count }}</div>
+        <div class="card">Employees: {{ employee_count }}</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

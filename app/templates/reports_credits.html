@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Credit Reports</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Credit Reports</h1>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a class="btn" href="/reports/credits.csv">Export CSV</a>
+    </nav>
+  </header>
+  <main>
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Group</th><th>Credit</th></tr></thead>
+      <tbody>
+      {% for c in customers %}
+        <tr>
+          <td>{{ c.name }}</td>
+          <td>{{ c.email or '' }}</td>
+          <td>{{ c.phone or '' }}</td>
+          <td>{{ c.group.name if c.group else '' }}</td>
+          <td>${{ '%.2f' % c.current_credit_amount }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
