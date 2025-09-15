@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employees</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Employees</h1>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/employees/new">New Employee</a>
+    </nav>
+  </header>
+  <main>
+    <table>
+      <thead><tr><th>Name</th><th>Sales</th><th>Total Revenue</th><th></th></tr></thead>
+      <tbody>
+      {% for e in items %}
+        <tr>
+          <td>{{ e.name }}</td>
+          <td>{{ e.sales|length }}</td>
+          <td>${{ '%.2f' % (e.sales | map(attribute='total_amount') | sum if e.sales else 0) }}</td>
+          <td><a href="/employees/{{ e.id }}/edit">Edit</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

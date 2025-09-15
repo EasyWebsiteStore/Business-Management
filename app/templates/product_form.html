@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'Edit' if item else 'New' }} Product</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>{{ 'Edit' if item else 'New' }} Product</h1>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/products">Products</a>
+    </nav>
+  </header>
+  <main>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Category
+        <select name="category" required>
+          {% set cat = item.category if item else '' %}
+          <option value="Ice" {{ 'selected' if cat=='Ice' else '' }}>Ice</option>
+          <option value="Green" {{ 'selected' if cat=='Green' else '' }}>Green</option>
+          <option value="Gear" {{ 'selected' if cat=='Gear' else '' }}>Gear</option>
+        </select>
+      </label>
+      <label>Name
+        <input type="text" name="name" value="{{ item.name if item else '' }}" required />
+      </label>
+      <label>Cost Price
+        <input type="number" step="0.01" name="cost_price" value="{{ item.cost_price if item else '0.00' }}" required />
+      </label>
+      <label>Sale Price
+        <input type="number" step="0.01" name="sale_price" value="{{ item.sale_price if item else '0.00' }}" required />
+      </label>
+      <div>
+        <button type="submit">Save</button>
+        <a href="/products">Cancel</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

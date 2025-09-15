@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'Edit' if item else 'New' }} Employee</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>{{ 'Edit' if item else 'New' }} Employee</h1>
+    <nav>
+      <a href="/employees">Back</a>
+    </nav>
+  </header>
+  <main>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Name <input type="text" name="name" value="{{ item.name if item else '' }}" required></label>
+      <button type="submit">Save</button>
+    </form>
+  </main>
+</body>
+</html>
